@@ -114,6 +114,15 @@ async function enviarPontuacao(strokes) {
   if (resp.ok) console.log('Pontuação enviada!');
 }
 
+async function enviarPontuacao(strokes) {
+  const token = localStorage.getItem('firebaseToken'); // obtido no login
+  const resp = await fetch('https://seu-projeto.vercel.app/api/scores', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+    body: JSON.stringify({ course: 'campo-demo', holes: 9, strokes })
+  });
+  if (resp.ok) console.log('Pontuação enviada!');
+}
 
 Base de backend para o jogo Golf Brasil usando Firebase Authentication, Firebase Realtime Database e Vercel Functions.
 
