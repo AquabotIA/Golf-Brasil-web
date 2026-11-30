@@ -22,6 +22,88 @@
 </body>
 </html>
 
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Estado simples do jogo (exemplo: bola e alvo)
+const ball = { x: W/2, y: H - 150, r: 12, vx: 0, vy: 0, moving: false };
+const hole = { x: W/2, y: 120, r: 18 };
+let strokes = 0;
+
+// Controle de toque: arraste para definir força e direção
+let touchStart = null;
+canvas.addEventListener('touchstart', (e) => {
+  if (ball.moving) return;
+  touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+});
+canvas.addEventListener('touchmove', (e) => {
+  if (!touchStart || ball.moving) return;
+  e.preventDefault();
+  // Preview opcional da força
+});
+canvas.addEventListener('touchend', (e) => {
+  if (!touchStart || ball.moving) return;
+  const end = { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+  const dx = end.x - touchStart.x;
+  const dy = end.y - touchStart.y;
+  const power = Math.min(Math.hypot(dx, dy) / 50, 20); // limite de força
+  const angle = Math.atan2(dy, dx);
+  ball.vx = Math.cos(angle) * power;
+  ball.vy = Math.sin(angle) * power;
+  ball.moving = true;
+  strokes++;
+  document.getElementById('strokes').textContent = `Tacadas: ${strokes}`;
+  touchStart = null;
+});
+
+// Atualização e desenho
+function update() {
+  if (ball.moving) {
+    ball.x += ball.vx;
+    ball.y += ball.vy;
+    ball.vx *= 0.98; // atrito
+    ball.vy *= 0.98;
+    if (Math.hypot(ball.vx, ball.vy) < 0.1) ball.moving = false;
+    // Verifica se entrou no buraco (simplificado)
+    if (Math.hypot(ball.x - hole.x, ball.y - hole.y) < hole.r) {
+      alert(`Parabéns! Você completou em ${strokes} tacadas.`);
+      // Aqui você pode chamar a API para enviar a pontuação
+      // enviarPontuacao(strokes);
+    }
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  // Fundo (grama)
+  ctx.fillStyle = '#2e7d32';
+  ctx.fillRect(0, 0, W, H);
+  // Buraco
+  ctx.beginPath();
+  ctx.arc(hole.x, hole.y, hole.r, 0, Math.PI * 2);
+  ctx.fillStyle = '#1b5e20';
+  ctx.fill();
+  // Bola
+  ctx.beginPath();
+  ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+  ctx.fillStyle = 'white';
+  ctx.fill();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+loop();
 Base de backend para o jogo Golf Brasil usando Firebase Authentication, Firebase Realtime Database e Vercel Functions.
 
 ## Estado atual
