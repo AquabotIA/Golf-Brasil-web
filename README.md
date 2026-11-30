@@ -1,5 +1,27 @@
 # Golf Brasil Web
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Golf Brasil</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #1a3b2b; touch-action: none; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #ui { position: absolute; top: 10px; left: 10px; color: white; font-family: sans-serif; }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="ui">
+    <span id="strokes">Tacadas: 0</span>
+    <button id="btnSair" style="margin-left:10px;">Sair</button>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
+
 Base de backend para o jogo Golf Brasil usando Firebase Authentication, Firebase Realtime Database e Vercel Functions.
 
 ## Estado atual
